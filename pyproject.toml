@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cinema_ticket_system"
+version = "1.0.0"
+authors = [
+    { name = "Каріна Стахміч", email = "student@vntu.edu.ua" }
+]
+description = "Консольний застосунок для управління кінотеатром, бронювання та продажу квитків"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+cinema-cli = "lab_7.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lab_6*", "lab_7*"]

@@ -415,15 +415,16 @@ class CinemaManager:
 
     def show_sorted_archive(self) -> None:
         print("\n" + "#" * 55)
-        print("ARCHIVE: PAID TICKETS (HIGH -> LOW)".center(55))
+        print("ARCHIVE: ALL TICKETS (HIGH -> LOW)".center(55))
         print("#" * 55)
         if not self:
             print("Журнал порожній. Ще не було жодної спроби бронювання.")
             return
         paid_tickets = [ticket for ticket in self if ticket.status == TicketStatus.PAID]
-        for ticket in paid_tickets:
+        for ticket in self:
             ticket.print_ticket_stub()
-        print(f"\n[ЖУРНАЛ] Записів: {len(self)}, з них оплачених: {len(paid_tickets)}")
+        paid_count = sum(1 for ticket in self if ticket.status == TicketStatus.PAID)
+        print(f"\n[ЖУРНАЛ] Записів: {len(self)}, з них оплачених: {paid_count}")
         print(f"[ФУНКТОР] Зборів нараховано: {self.pricing_functor.calls_count} разів, "
               f"разом {self.pricing_functor.total_fees:.2f} UAH")
 
@@ -609,7 +610,7 @@ if __name__ == "__main__":
         print("ГОЛОВНЕ МЕНЮ".center(40))
         print("=" * 40)
         print("1. Замовити квитки (Кошик клієнта)")
-        print("2. Переглянути архів оплачених квитків (Функтор)")
+        print("2. Переглянути всі квитки журналу (Функтор)")
         print("3. Зберегти стан у бінарний файл (lab_data)")
         print("4. Експортувати звіт у CSV (lab_reports)")
         print("5. Вихід з програми")
