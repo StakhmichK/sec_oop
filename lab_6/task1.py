@@ -466,6 +466,13 @@ GENRE_CHOICES = {
 def ask_yes(prompt: str) -> bool:
     return input(prompt).strip().lower() in YES_ANSWERS
 
+def read_number(prompt: str, number_type=float):
+    raw = input(prompt).strip()
+    try:
+        return number_type(raw)
+    except ValueError:
+        kind = "ціле число" if number_type is int else "число"
+        raise ValueError(f"Очікувалося {kind}, а введено '{raw}'!") from None
 
 def choose_start_time(manager: CinemaManager) -> datetime:
     print("\n=== Вибір дати та часу сеансу ===")
@@ -502,7 +509,7 @@ def create_movie(manager: CinemaManager) -> Movie:
     print(f"\n[АВТО-РОЗПОДІЛ] Фільм закріплено за залом: {hall.name}")
     print(f"Вайб залу: \"{hall.vibe_description}\"")
 
-    duration = int(input("Введіть тривалість фільму (хв): "))
+    duration = read_number("Введіть тривалість фільму (хв): ", int)
     return Movie(title, genre, duration, hall, choose_start_time(manager))
 
 
@@ -529,7 +536,7 @@ def create_ticket(choice: str, movie: Movie, manager: CinemaManager) -> Ticket:
     seat = input("\nВведіть номер вільного місця (наприклад, A-5): ").strip().upper()
     if seat not in manager.generate_free_seats(movie):
         raise ValueError(f"Місце '{seat}' зайняте або не існує в цьому залі!")
-    price = float(input("Введіть базову ціну квитка (грн): "))
+    price = read_number("Введіть базову ціну квитка (грн): ")
 
     if choice == "1":
         return Ticket(movie, price, seat)
