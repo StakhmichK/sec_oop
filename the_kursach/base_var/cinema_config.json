@@ -1,0 +1,91 @@
+{
+    "_info": "Налаштування кінотеатру. Змініть значення й перезапустіть програму. Некоректні значення замінюються типовими.",
+    "cinema_name": "CineCore CLI",
+    "booking": {
+        "timeout_sec": 100,
+        "movie_max_run_days": 60
+    },
+    "pricing": {
+        "service_fee_percent": 5,
+        "vip_markup_percent": 50,
+        "student_discount_percent": 30
+    },
+    "seats_per_row": 10,
+    "time_slots": [
+        {"time": "10:00", "price": 180},
+        {"time": "11:30", "price": 200},
+        {"time": "13:00", "price": 200},
+        {"time": "14:30", "price": 200},
+        {"time": "16:00", "price": 200},
+        {"time": "17:30", "price": 240},
+        {"time": "19:00", "price": 240},
+        {"time": "20:30", "price": 240},
+        {"time": "22:00", "price": 240},
+        {"time": "23:30", "price": 240}
+    ],
+    "ui": {
+        "movies_per_page": 5,
+        "admin_movies_per_page": 10,
+        "max_search_results": 10
+    },
+    "admin": {
+        "username": "admin",
+        "password": "cinema"
+    },
+    "halls": {
+        "Бойовик": {
+            "name": "Hall 1",
+            "vibe": "Action Arena: No Plot, Just Pure Adrenaline and Explosions",
+            "capacity": 120
+        },
+        "Комедія": {
+            "name": "Hall 2",
+            "vibe": "Laughter Hub: Ho-Ho-Ho, But Not Santa",
+            "capacity": 100
+        },
+        "Фантастика": {
+            "name": "Hall 3",
+            "vibe": "Sci-Fi Dimension: Become Part of a New World",
+            "capacity": 150
+        },
+        "Драма": {
+            "name": "Hall 4",
+            "vibe": "Tears Theater: Free Tissues, No Registration Required",
+            "capacity": 90
+        },
+        "Трилер": {
+            "name": "Hall 5",
+            "vibe": "Suspense Vault: Keep Your Eyes Open and Nails Bitten",
+            "capacity": 110
+        },
+        "Жахи": {
+            "name": "Hall 6",
+            "vibe": "Nightmare Station: Darkness Whispers Your Name Back",
+            "capacity": 80
+        },
+        "Детектив": {
+            "name": "Hall 7",
+            "vibe": "Clue Room: Everyone is a Suspect Until the Credits Roll",
+            "capacity": 100
+        },
+        "Мелодрама": {
+            "name": "Hall 8",
+            "vibe": "Heartstrings Loft: Bring Your Own Shoulder to Cry On",
+            "capacity": 90
+        },
+        "Анімація": {
+            "name": "Hall 9",
+            "vibe": "Pixel Kingdom: Cartoons Are for All Ages, Stop Pretending",
+            "capacity": 130
+        },
+        "Історичний": {
+            "name": "Hall 10",
+            "vibe": "Time Machine Hall: Stare Into the Past Without a Time Machine",
+            "capacity": 100
+        }
+    },
+    "paths": {
+        "database_file": "database/cinema_data.pkl",
+        "revenue_report_file": "reports/movies_revenue_report.csv"
+    }
+}
