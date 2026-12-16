@@ -244,23 +244,6 @@ class Ticket:
         print(f"    {self.viewer.full_name} | {self.get_type_label()}")
         print(f"    {self.calculate_final_price():.2f} грн | {self.status.value}")
 
-    def print_ticket_stub(self) -> None:
-        time_str = self.screening.start_time.strftime("%d.%m.%Y %H:%M")
-        print("\n" + "=" * 55)
-        print(self.RECEIPT_TITLE.center(55))
-        print("=" * 55)
-        print(f" Квиток для   : {self.viewer.full_name}")
-        print(f" ID квитка    : {self.ticket_id}")
-        print(f" Фільм        : {self.screening.movie.title} ({self.screening.movie.genre.value})")
-        print(f" Дата і час   : {time_str}")
-        print(f" Зал          : {self.screening.movie.hall.name}")
-        print(f" Атмосфера    : {self.screening.movie.hall.vibe_description}")
-        print(f" Місце        : {self.seat}")
-        print(f" Тип квитка   : {self.get_type_label()}")
-        print(f" Статус       : {self.status.value}")
-        print(f" Фінальна ціна: {self.calculate_final_price():.2f} грн")
-        print("=" * 55)
-
 
 # 4. Класи-нащадки
 class VIPTicket(Ticket):
